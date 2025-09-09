@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Vigilância Socioassistencial</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-shield-alt"></i>
+                    <h1>Sistema de Vigilância Socioassistencial</h1>
+                </div>
+                <nav class="nav">
+                    <a href="#home" class="nav-link active">Início</a>
+                    <div class="nav-dropdown">
+                        <a href="#unidades" class="nav-link">Unidades</a>
+                        <div class="nav-dropdown-content">
+                            <a href="#unidades" data-filter="cras-morada">CRAS Morada do Sol</a>
+                            <a href="#unidades" data-filter="cras-jaderlandia">CRAS Jaderlândia</a>
+                            <a href="#unidades" data-filter="cras-camboata">CRAS Camboatã</a>
+                            <a href="#unidades" data-filter="cras-nagibao">CRAS Nagibão</a>
+                            <a href="#unidades" data-filter="creas">CREAS</a>
+                            <a href="#unidades" data-filter="abrigo-idosos">Abrigo de Idosos</a>
+                            <a href="#unidades" data-filter="abrigo-criancas">Abrigo das Crianças</a>
+                        </div>
+                    </div>
+                    <a href="#boletim" class="nav-link">Boletim</a>
+                    <a href="#dados" class="nav-link">Dados</a>
+                    <a href="#relatorios" class="nav-link">Relatórios</a>
+                    <a href="#boletim-mensal" class="nav-link">Boletim Mensal</a>
+                    <a href="#usuarios" class="nav-link">Usuários</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <section id="home" class="section active">
+            <div class="container">
+                <div class="hero">
+                    <h2>Sistema de Vigilância Socioassistencial</h2>
+                    <p>Sistema Único de Assistência Social - Paragominas/PA</p>
+                    <p class="subtitle">Notícias e Informações das Unidades da Assistência Social</p>
+                </div>
+
+                <!-- Blog Posts Section -->
+                <div class="blog-section">
+                    <div class="blog-header">
+                        <h3>Últimas Publicações</h3>
+                        <button class="btn btn-primary" onclick="showCreatePost()">
+                            <i class="fas fa-plus"></i>
+                            Nova Publicação
+                        </button>
+                    </div>
+
+                    <div class="blog-posts" id="blog-posts">
+                        <!-- Posts serão carregados dinamicamente -->
+                    </div>
+
+                    <!-- Estatísticas rápidas -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="total-usuarios">0</h3>
+                                <p>Usuários Atendidos</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-home"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>7</h3>
+                                <p>Unidades Ativas</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-calendar"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="atendimentos-mes">0</h3>
+                                <p>Atendimentos Este Mês</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-clipboard-list"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="publicacoes-total">0</h3>
+                                <p>Publicações</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Nova seção para unidades -->
+        <section id="unidades" class="section">
+            <div class="container">
+                <div class="hero">
+                    <h2>Nossas Unidades</h2>
+                    <p>Conheça as unidades da Assistência Social de Paragominas</p>
+                </div>
+
+                <div class="units-filter">
+                    <button class="filter-btn active" data-filter="all">Todas as Unidades</button>
+                    <button class="filter-btn" data-filter="cras">CRAS</button>
+                    <button class="filter-btn" data-filter="creas">CREAS</button>
+                    <button class="filter-btn" data-filter="abrigo">Abrigos</button>
+                </div>
+
+                <div class="units-grid" id="units-grid">
+                    <div class="unit-card" data-category="cras" data-unit="cras-morada">
+                        <div class="unit-image">
+                            <i class="fas fa-home unit-icon"></i>
+                        </div>
+                        <div class="unit-content">
+                            <h3>CRAS Morada do Sol</h3>
+                            <p><i class="fas fa-map-marker-alt"></i> Bairro Morada do Sol</p>
+                            <p class="unit-description">Centro de Referência em Assistência Social que atende famílias em situação de vulnerabilidade social.</p>
+                            <div class="unit-stats">
+                                <span><i class="fas fa-users"></i> 250 famílias</span>
+                                <span><i class="fas fa-phone"></i> (91) 3729-xxxx</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="unit-card" data-category="cras" data-unit="cras-jaderlandia">
+                        <div class="unit-image">
+                            <i class="fas fa-home unit-icon"></i>
+                        </div>
+                        <div class="unit-content">
+                            <h3>CRAS Jaderlândia</h3>
+                            <p><i class="fas fa-map-marker-alt"></i> Bairro Jaderlândia</p>
+                            <p class="unit-description">Atendimento às famílias com foco no fortalecimento de vínculos e prevenção de situações de risco.</p>
+                            <div class="unit-stats">
+                                <span><i class="fas fa-users"></i> 180 famílias</span>
+                                <span><i class="fas fa-phone"></i> (91) 3729-xxxx</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="unit-card" data-category="cras" data-unit="cras-camboata">
+                        <div class="unit-image">
+                            <i class="fas fa-home unit-icon"></i>
+                        </div>
+                        <div class="unit-content">
+                            <h3>CRAS Camboatã</h3>
+                            <p><i class="fas fa-map-marker-alt"></i> Bairro Camboatã</p>
+                            <p class="unit-description">Serviços de proteção social básica para famílias e indivíduos em território de vulnerabilidade.</p>
+                            <div class="unit-stats">
+                                <span><i class="fas fa-users"></i> 320 famílias</span>
+                                <span><i class="fas fa-phone"></i> (91) 3729-xxxx</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="unit-card" data-category="cras" data-unit="cras-nagibao">
+                        <div class="unit-image">
+                            <i class="fas fa-home unit-icon"></i>
+                        </div>
+                        <div class="unit-content">
+                            <h3>CRAS Nagibão</h3>
+                            <p><i class="fas fa-map-marker-alt"></i> Bairro Nagibão</p>
+                            <p class="unit-description">Atendimento socioassistencial com foco na autonomia e protagonismo das famílias.</p>
+                            <div class="unit-stats">
+                                <span><i class="fas fa-users"></i> 290 famílias</span>
+                                <span><i class="fas fa-phone"></i> (91) 3729-xxxx</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="unit-card" data-category="creas" data-unit="creas">
+                        <div class="unit-image">
+                            <i class="fas fa-shield-alt unit-icon"></i>
+                        </div>
+                        <div class="unit-content">
+                            <h3>CREAS</h3>
+                            <p><i class="fas fa-map-marker-alt"></i> Centro</p>
+                            <p class="unit-description">Centro de Referência Especializado de Assistência Social para média complexidade.</p>
+                            <div class="unit-stats">
+                                <span><i class="fas fa-users"></i> 150 casos</span>
+                                <span><i class="fas fa-phone"></i> (91) 3729-xxxx</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="unit-card" data-category="abrigo" data-unit="abrigo-idosos">
+                        <div class="unit-image">
+                            <i class="fas fa-user-friends unit-icon"></i>
+                        </div>
+                        <div class="unit-content">
+                            <h3>Abrigo de Idosos</h3>
+                            <p><i class="fas fa-map-marker-alt"></i> Centro</p>
+                            <p class="unit-description">Casa de acolhimento institucional para pessoas idosas em situação de abandono ou risco.</p>
+                            <div class="unit-stats">
+                                <span><i class="fas fa-users"></i> 25 idosos</span>
+                                <span><i class="fas fa-phone"></i> (91) 3729-xxxx</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="unit-card" data-category="abrigo" data-unit="abrigo-criancas">
+                        <div class="unit-image">
+                            <i class="fas fa-child unit-icon"></i>
+                        </div>
+                        <div class="unit-content">
+                            <h3>Abrigo das Crianças</h3>
+                            <p><i class="fas fa-map-marker-alt"></i> Jaderlândia</p>
+                            <p class="unit-description">Casa de acolhimento para crianças e adolescentes em medida de proteção.</p>
+                            <div class="unit-stats">
+                                <span><i class="fas fa-users"></i> 18 crianças</span>
+                                <span><i class="fas fa-phone"></i> (91) 3729-xxxx</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="boletim" class="section">
+            <div class="container">
+                <h2>Boletim de Informações</h2>
+                <p>Registre as informações coletadas durante o atendimento</p>
+
+                <form id="boletim-form" class="form">
+                    <div class="form-group">
+                        <label for="data">Data do Atendimento</label>
+                        <input type="date" id="data" name="data" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="profissional">Profissional Responsável</label>
+                            <input type="text" id="profissional" name="profissional" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cras">Unidade</label>
+                            <select id="cras" name="cras" required>
+                                <option value="">Selecione a Unidade</option>
+                                <option value="cras-morada">CRAS Morada do Sol</option>
+                                <option value="cras-jaderlandia">CRAS Jaderlândia</option>
+                                <option value="cras-camboata">CRAS Camboatã</option>
+                                <option value="cras-nagibao">CRAS Nagibão</option>
+                                <option value="creas">CREAS</option>
+                                <option value="abrigo-idosos">Abrigo de Idosos</option>
+                                <option value="abrigo-criancas">Abrigo das Crianças</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Informações do Usuário/Família</h3>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="nome">Nome Completo</label>
+                                <input type="text" id="nome" name="nome" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="cpf">CPF</label>
+                                <input type="text" id="cpf" name="cpf" placeholder="000.000.000-00">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="idade">Idade</label>
+                                <input type="number" id="idade" name="idade" min="0" max="120">
+                            </div>
+                            <div class="form-group">
+                                <label for="sexo">Sexo</label>
+                                <select id="sexo" name="sexo">
+                                    <option value="">Selecione</option>
+                                    <option value="masculino">Masculino</option>
+                                    <option value="feminino">Feminino</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="endereco">Endereço Completo</label>
+                            <textarea id="endereco" name="endereco" rows="3"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Tipo de Atendimento</h3>
+                        
+                        <div class="checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="tipo_atendimento" value="cadastro_unico">
+                                <span class="checkmark"></span>
+                                Cadastro Único
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="tipo_atendimento" value="bpc">
+                                <span class="checkmark"></span>
+                                BPC
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="tipo_atendimento" value="auxilio_brasil">
+                                <span class="checkmark"></span>
+                                Auxílio Brasil
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="tipo_atendimento" value="cras_scfv">
+                                <span class="checkmark"></span>
+                                SCFV
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="tipo_atendimento" value="paif">
+                                <span class="checkmark"></span>
+                                PAIF
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="tipo_atendimento" value="outros">
+                                <span class="checkmark"></span>
+                                Outros
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Situação de Vulnerabilidade</h3>
+                        
+                        <div class="checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="vulnerabilidade" value="violencia_domestica">
+                                <span class="checkmark"></span>
+                                Violência Doméstica
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="vulnerabilidade" value="trabalho_infantil">
+                                <span class="checkmark"></span>
+                                Trabalho Infantil
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="vulnerabilidade" value="abandono">
+                                <span class="checkmark"></span>
+                                Abandono/Negligência
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="vulnerabilidade" value="situacao_rua">
+                                <span class="checkmark"></span>
+                                Situação de Rua
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="vulnerabilidade" value="deficiencia">
+                                <span class="checkmark"></span>
+                                Pessoa com Deficiência
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="vulnerabilidade" value="idoso">
+                                <span class="checkmark"></span>
+                                Pessoa Idosa
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="observacoes">Observações/Encaminhamentos</label>
+                        <textarea id="observacoes" name="observacoes" rows="5" placeholder="Descreva as observações relevantes e encaminhamentos realizados..."></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i>
+                            Salvar Boletim
+                        </button>
+                        <button type="reset" class="btn btn-secondary">
+                            <i class="fas fa-eraser"></i>
+                            Limpar Formulário
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <section id="dados" class="section">
+            <div class="container">
+                <h2>Gestão de Dados</h2>
+                <p>Visualize e gerencie os dados coletados</p>
+
+                <div class="dados-header">
+                    <div class="search-box">
+                        <input type="text" id="search" placeholder="Buscar por nome, CPF ou unidade...">
+                        <button class="btn-search">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                    <button class="btn btn-primary" onclick="exportarDados()">
+                        <i class="fas fa-download"></i>
+                        Exportar Dados
+                    </button>
+                </div>
+
+                <div class="dados-table-container">
+                    <table class="dados-table">
+                        <thead>
+                            <tr>
+                                <th>Data</th>
+                                <th>Nome</th>
+                                <th>Unidade</th>
+                                <th>Profissional</th>
+                                <th>Tipo Atendimento</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dados-tbody">
+                            <!-- Os dados serão inseridos aqui via JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="sem-dados" class="sem-dados" style="display: block;">
+                    <i class="fas fa-inbox"></i>
+                    <h3>Nenhum dado encontrado</h3>
+                    <p>Comece registrando informações no boletim para visualizá-las aqui</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="relatorios" class="section">
+            <div class="container">
+                <h2>Relatórios e Análises</h2>
+                <p>Gere relatórios baseados nos dados coletados</p>
+
+                <div class="relatorios-grid">
+                    <div class="relatorio-card">
+                        <h3>Atendimentos por Unidade</h3>
+                        <canvas id="chart-cras" width="400" height="200"></canvas>
+                    </div>
+
+                    <div class="relatorio-card">
+                        <h3>Tipos de Atendimento</h3>
+                        <canvas id="chart-atendimento" width="400" height="200"></canvas>
+                    </div>
+
+                    <div class="relatorio-card">
+                        <h3>Situações de Vulnerabilidade</h3>
+                        <canvas id="chart-vulnerabilidade" width="400" height="200"></canvas>
+                    </div>
+
+                    <div class="relatorio-card">
+                        <h3>Atendimentos por Mês</h3>
+                        <canvas id="chart-mes" width="400" height="200"></canvas>
+                    </div>
+                </div>
+
+                <div class="relatorio-actions">
+                    <button class="btn btn-primary" onclick="gerarRelatorioCompleto()">
+                        <i class="fas fa-file-pdf"></i>
+                        Gerar Relatório Completo
+                    </button>
+                    <button class="btn btn-secondary" onclick="atualizarGraficos()">
+                        <i class="fas fa-sync-alt"></i>
+                        Atualizar Gráficos
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção Boletim Mensal -->
+        <section id="boletim-mensal" class="section">
+            <div class="container">
+                <div class="hero">
+                    <h2>Boletim Mensal da Vigilância Socioassistencial</h2>
+                    <p>Geração e gestão de boletins mensais do SUAS</p>
+                </div>
+
+                <div class="boletim-tabs">
+                    <button class="boletim-tab-btn active" data-tab="form">Inserir Dados</button>
+                    <button class="boletim-tab-btn" data-tab="preview">Visualizar</button>
+                    <button class="boletim-tab-btn" data-tab="historico">Histórico</button>
+                </div>
+
+                <!-- Tab Formulário -->
+                <div id="boletim-tab-form" class="boletim-tab-content active">
+                    <div class="form">
+                        <div class="boletim-form-header">
+                            <h3>Dados Mensais</h3>
+                            <div class="month-selector">
+                                <label for="boletim-month">Mês/Ano de Referência:</label>
+                                <input type="month" id="boletim-month" name="month">
+                            </div>
+                        </div>
+
+                        <form id="boletim-mensal-form">
+                            <!-- Benefícios Eventuais -->
+                            <div class="form-section">
+                                <h3><i class="fas fa-hand-holding-heart"></i> Benefícios Eventuais</h3>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="auxilio-natalidade">Auxílio Natalidade (Kit Enxoval)</label>
+                                        <input type="number" id="auxilio-natalidade" name="auxilioNatalidade" min="0" value="0">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="auxilio-alimentacao">Auxílio Alimentação (Cesta Básica)</label>
+                                        <input type="number" id="auxilio-alimentacao" name="auxilioAlimentacao" min="0" value="0">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="auxilio-funeral">Auxílio Funeral</label>
+                                        <input type="number" id="auxilio-funeral" name="auxilioFuneral" min="0" value="0">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="auxilio-transporte">Auxílio Transporte (Passagens)</label>
+                                        <input type="number" id="auxilio-transporte" name="auxilioTransporte" min="0" value="0">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="aluguel-social">Aluguel Social</label>
+                                        <input type="number" id="aluguel-social" name="aluguelSocial" min="0" value="0">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Atendimentos e Acompanhamentos -->
+                            <div class="form-section">
+                                <h3><i class="fas fa-users"></i> Atendimentos e Acompanhamentos</h3>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="familias-acompanhadas">Famílias Acompanhadas</label>
+                                        <input type="number" id="familias-acompanhadas" name="familiasAcompanhadas" min="0" value="0">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="atendimentos-paif">Atendimentos PAIF</label>
+                                        <input type="number" id="atendimentos-paif" name="atendimentosPaif" min="0" value="0">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="atendimentos-creas">Atendimentos CREAS</label>
+                                        <input type="number" id="atendimentos-creas" name="atendimentosCreas" min="0" value="0">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="visitas-domiciliares">Visitas Domiciliares</label>
+                                        <input type="number" id="visitas-domiciliares" name="visitasDomiciliares" min="0" value="0">
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="encaminhamentos">Encaminhamentos</label>
+                                        <input type="number" id="encaminhamentos" name="encaminhamentos" min="0" value="0">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Cadastro Único -->
+                            <div class="form-section">
+                                <h3><i class="fas fa-id-card"></i> Cadastro Único</h3>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="novas-inclusoes">Novas Inclusões</label>
+                                        <input type="number" id="novas-inclusoes" name="novasInclusoes" min="0" value="0">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="atualizacoes">Atualizações</label>
+                                        <input type="number" id="atualizacoes" name="atualizacoes" min="0" value="0">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="bpc-concedido">BPC Concedido</label>
+                                        <input type="number" id="bpc-concedido" name="bpcConcedido" min="0" value="0">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="bolsa-familia">Bolsa Família</label>
+                                        <input type="number" id="bolsa-familia" name="bolsaFamilia" min="0" value="0">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- SCFV -->
+                            <div class="form-section">
+                                <h3><i class="fas fa-graduation-cap"></i> SCFV - Serviço de Convivência</h3>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="scfv-criancas">Crianças (0-12 anos)</label>
+                                        <input type="number" id="scfv-criancas" name="scfvCriancas" min="0" value="0">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="scfv-adolescentes">Adolescentes (13-17 anos)</label>
+                                        <input type="number" id="scfv-adolescentes" name="scfvAdolescentes" min="0" value="0">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="scfv-adultos">Adultos (18-59 anos)</label>
+                                        <input type="number" id="scfv-adultos" name="scfvAdultos" min="0" value="0">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="scfv-idosos">Idosos (60+ anos)</label>
+                                        <input type="number" id="scfv-idosos" name="scfvIdosos" min="0" value="0">
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save"></i>
+                                    Salvar Dados
+                                </button>
+                                <button type="button" class="btn btn-secondary" onclick="suas.limparFormularioBoletim()">
+                                    <i class="fas fa-eraser"></i>
+                                    Limpar
+                                </button>
+                                <button type="button" class="btn btn-success" onclick="suas.gerarBoletim()">
+                                    <i class="fas fa-file-pdf"></i>
+                                    Gerar Boletim
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Tab Preview -->
+                <div id="boletim-tab-preview" class="boletim-tab-content">
+                    <div class="boletim-preview">
+                        <div class="boletim-header-controls">
+                            <select id="preview-month-select">
+                                <option value="">Selecione um mês</option>
+                            </select>
+                            <div class="boletim-actions">
+                                <button class="btn btn-success" onclick="suas.publicarBoletim()">
+                                    <i class="fas fa-share-alt"></i>
+                                    Publicar
+                                </button>
+                                <button class="btn btn-primary" onclick="suas.exportarBoletimPDF()">
+                                    <i class="fas fa-file-pdf"></i>
+                                    Exportar PDF
+                                </button>
+                            </div>
+                        </div>
+                        <div id="boletim-preview-content">
+                            <div class="empty-preview">
+                                <i class="fas fa-file-alt"></i>
+                                <h3>Nenhum boletim selecionado</h3>
+                                <p>Selecione um mês para visualizar o boletim</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab Histórico -->
+                <div id="boletim-tab-historico" class="boletim-tab-content">
+                    <div class="historico-header">
+                        <h3>Histórico de Boletins</h3>
+                        <div class="search-box">
+                            <input type="text" id="search-boletins" placeholder="Buscar por mês/ano...">
+                            <button class="btn-search">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="historico-grid" id="historico-grid">
+                        <div class="empty-historico">
+                            <i class="fas fa-history"></i>
+                            <h3>Nenhum boletim gerado</h3>
+                            <p>Crie o primeiro boletim na aba "Inserir Dados"</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Usuários -->
+        <section id="usuarios" class="section">
+            <div class="container">
+                <div class="hero">
+                    <h2>Gerenciamento de Usuários</h2>
+                    <p>Cadastre e gerencie usuários do sistema</p>
+                </div>
+
+                <div class="users-tabs">
+                    <button class="tab-btn active" data-tab="cadastro">Cadastrar Usuário</button>
+                    <button class="tab-btn" data-tab="lista">Lista de Usuários</button>
+                </div>
+
+                <!-- Tab Cadastro -->
+                <div id="tab-cadastro" class="tab-content active">
+                    <div class="form">
+                        <h3>Novo Usuário</h3>
+                        <form id="user-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="user-name">Nome Completo</label>
+                                    <input type="text" id="user-name" name="name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="user-username">Nome de Usuário</label>
+                                    <input type="text" id="user-username" name="username" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="user-email">E-mail</label>
+                                    <input type="email" id="user-email" name="email" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="user-phone">Telefone</label>
+                                    <input type="tel" id="user-phone" name="phone">
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="user-unit">Unidade</label>
+                                    <select id="user-unit" name="unit" required>
+                                        <option value="">Selecione a Unidade</option>
+                                        <option value="cras-morada">CRAS Morada do Sol</option>
+                                        <option value="cras-jaderlandia">CRAS Jaderlândia</option>
+                                        <option value="cras-camboata">CRAS Camboatã</option>
+                                        <option value="cras-nagibao">CRAS Nagibão</option>
+                                        <option value="creas">CREAS</option>
+                                        <option value="abrigo-idosos">Abrigo de Idosos</option>
+                                        <option value="abrigo-criancas">Abrigo das Crianças</option>
+                                        <option value="admin">Administração</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="user-role">Cargo</label>
+                                    <input type="text" id="user-role" name="role" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="user-password">Senha</label>
+                                    <input type="password" id="user-password" name="password" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="user-confirm-password">Confirmar Senha</label>
+                                    <input type="password" id="user-confirm-password" name="confirmPassword" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="user-permissions">Permissões</label>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="permissions" value="create_posts">
+                                        Criar Publicações
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="permissions" value="edit_posts">
+                                        Editar Publicações
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="permissions" value="delete_posts">
+                                        Excluir Publicações
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="permissions" value="manage_users">
+                                        Gerenciar Usuários
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="permissions" value="view_reports">
+                                        Visualizar Relatórios
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="permissions" value="admin">
+                                        Administrador
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-user-plus"></i>
+                                    Cadastrar Usuário
+                                </button>
+                                <button type="reset" class="btn btn-secondary">
+                                    <i class="fas fa-eraser"></i>
+                                    Limpar Formulário
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Tab Lista -->
+                <div id="tab-lista" class="tab-content">
+                    <div class="dados-header">
+                        <div class="search-box">
+                            <input type="text" id="search-users" placeholder="Buscar usuários...">
+                            <button class="btn-search">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                        <button class="btn btn-primary" onclick="exportarUsuarios()">
+                            <i class="fas fa-download"></i>
+                            Exportar Usuários
+                        </button>
+                    </div>
+
+                    <div class="dados-table-container">
+                        <table class="dados-table">
+                            <thead>
+                                <tr>
+                                    <th>Nome</th>
+                                    <th>Usuário</th>
+                                    <th>E-mail</th>
+                                    <th>Unidade</th>
+                                    <th>Cargo</th>
+                                    <th>Status</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="users-tbody">
+                                <!-- Users serão inseridos aqui via JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div id="sem-usuarios" class="sem-dados" style="display: block;">
+                        <i class="fas fa-users"></i>
+                        <h3>Nenhum usuário cadastrado</h3>
+                        <p>Comece cadastrando usuários na aba "Cadastrar Usuário"</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal para Nova Publicação -->
+    <div id="post-modal" class="modal-overlay" style="display: none;">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Nova Publicação</h3>
+                <button class="modal-close" onclick="closeModal('post-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="post-form">
+                    <div class="form-group">
+                        <label for="post-title">Título da Publicação</label>
+                        <input type="text" id="post-title" name="title" required>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="post-unit">Unidade</label>
+                            <select id="post-unit" name="unit" required>
+                                <option value="">Selecione a Unidade</option>
+                                <option value="cras-morada">CRAS Morada do Sol</option>
+                                <option value="cras-jaderlandia">CRAS Jaderlândia</option>
+                                <option value="cras-camboata">CRAS Camboatã</option>
+                                <option value="cras-nagibao">CRAS Nagibão</option>
+                                <option value="creas">CREAS</option>
+                                <option value="abrigo-idosos">Abrigo de Idosos</option>
+                                <option value="abrigo-criancas">Abrigo das Crianças</option>
+                                <option value="geral">Geral</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="post-author">Autor</label>
+                            <input type="text" id="post-author" name="author" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="post-content">Conteúdo</label>
+                        <textarea id="post-content" name="content" rows="5" required placeholder="Escreva o conteúdo da publicação..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="post-images">Anexar Imagens</label>
+                        <input type="file" id="post-images" name="images" multiple accept="image/*">
+                        <small>Você pode selecionar múltiplas imagens</small>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i>
+                            Publicar
+                        </button>
+                        <button type="button" class="btn btn-secondary" onclick="closeModal('post-modal')">
+                            <i class="fas fa-times"></i>
+                            Cancelar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Sistema de Vigilância Socioassistencial | Desenvolvido por Vitor Furtado</p>
+            <p>Prefeitura Municipal de Paragominas - Secretaria Municipal de Assistência Social</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
